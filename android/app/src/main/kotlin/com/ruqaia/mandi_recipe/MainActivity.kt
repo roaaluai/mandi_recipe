@@ -1,4 +1,4 @@
-package com.example.mandi_recipe
+package com.ruqaia.mandi_recipe
 
 import io.flutter.embedding.android.FlutterActivity
 

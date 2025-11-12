@@ -1,11 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 
 class dajaj extends StatelessWidget {
   const dajaj({super.key});
 
+  Future<void> _launchPrivacyPolicy() async {
+    final Uri url = Uri.parse('https://melodic-dango-8e7711.netlify.app');
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Color(0xffFFD700),
+        title: Text('وصفة المندي بالدجاج', style: TextStyle(color: Color(0xffE63946))),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.error_outline, color: Color(0xffE63946)),
+            onPressed: _launchPrivacyPolicy,
+            tooltip: 'سياسة الخصوصية',
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
         child: Column(

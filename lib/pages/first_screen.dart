@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class FirstScreen extends StatelessWidget {
   const FirstScreen({super.key});
+
+  Future<void> _launchPrivacyPolicy() async {
+    // Replace with your hosted privacy policy URL
+    final Uri url = Uri.parse('https://melodic-dango-8e7711.netlify.app');
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +28,13 @@ class FirstScreen extends StatelessWidget {
         ),
         centerTitle: true,
         elevation: .88,
+        actions: [
+          IconButton(
+            icon: Icon(Icons.error_outline, color: Color(0xffE63946)),
+            onPressed: _launchPrivacyPolicy,
+            tooltip: 'سياسة الخصوصية',
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -83,6 +99,7 @@ class FirstScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 15),
+            
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/laban');
@@ -147,6 +164,52 @@ class FirstScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
               textDirection: TextDirection.rtl,
+            ),
+            SizedBox(height: 30),
+            // Privacy Policy Button
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xffE63946), Color(0xffd62828)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 8,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: _launchPrivacyPolicy,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.privacy_tip, color: Colors.white, size: 24),
+                        SizedBox(width: 10),
+                        Text(
+                          'سياسة الخصوصية ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                          textDirection: TextDirection.ltr,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
             SizedBox(height: 30),
           ],
