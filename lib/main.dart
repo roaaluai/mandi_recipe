@@ -21,9 +21,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(fontFamily: "arabic"),
       initialRoute: '/',
       routes: {
-        // When navigating to the "/" route, build the FirstScreen widget.
         '/': (context) => FirstScreen(),
-        // When navigating to the "/second" route, build the SecondScreen widget.
         '/second': (context) => Ricecooking(),
         '/dajaj': (context) => dajaj(),
         '/lahm': (context) => lahm(),
@@ -32,14 +30,5 @@ class MyApp extends StatelessWidget {
         '/tamatem': (context) => tamatem(),
       },
     );
-  }
-}
-
-class mandiRecipe extends StatelessWidget {
-  const mandiRecipe({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Placeholder();
   }
 }

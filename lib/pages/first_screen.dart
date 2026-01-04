@@ -5,7 +5,6 @@ class FirstScreen extends StatelessWidget {
   const FirstScreen({super.key});
 
   Future<void> _launchPrivacyPolicy() async {
-    // Replace with your hosted privacy policy URL
     final Uri url = Uri.parse('https://melodic-dango-8e7711.netlify.app');
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       throw Exception('Could not launch $url');
@@ -15,14 +14,14 @@ class FirstScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffFFD700),
+      backgroundColor: Color(0xffFFC107), 
       appBar: AppBar(
-        backgroundColor: Color(0xffFFD700),
+        backgroundColor: Color(0xffFFC107),
         title: Text(
           "طريقة طبخ المندي",
           style: TextStyle(
             fontSize: 22,
-            color: Color(0xffE63946),
+            color: Color(0xffC1121F),  
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -30,7 +29,7 @@ class FirstScreen extends StatelessWidget {
         elevation: .88,
         actions: [
           IconButton(
-            icon: Icon(Icons.error_outline, color: Color(0xffE63946)),
+            icon: Icon(Icons.error_outline, color: Color(0xffC1121F)),
             onPressed: _launchPrivacyPolicy,
             tooltip: 'سياسة الخصوصية',
           ),
@@ -51,8 +50,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xffFFFFFF),
-                foregroundColor: Color(0xffE63946),
+                backgroundColor: Color(0xffFAFAFA), 
+                foregroundColor: Color(0xffC1121F),
               ),
             ),
             SizedBox(height: 15),
@@ -65,8 +64,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xff8D99AE),
-                foregroundColor: Colors.black,
+                backgroundColor: Color(0xff7D8A9C), 
+                foregroundColor: Colors.white, 
               ),
             ),
             SizedBox(height: 15),
@@ -80,8 +79,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xffFFFFFF),
-                foregroundColor: Color(0xffE63946),
+                backgroundColor: Color(0xffFAFAFA),
+                foregroundColor: Color(0xffC1121F),
               ),
             ),
             SizedBox(height: 15),
@@ -94,8 +93,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xff8D99AE),
-                foregroundColor: Colors.black,
+                backgroundColor: Color(0xff7D8A9C),
+                foregroundColor: Colors.white,
               ),
             ),
             SizedBox(height: 15),
@@ -109,8 +108,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xffFFFFFF),
-                foregroundColor: Color(0xffE63946),
+                backgroundColor: Color(0xffFAFAFA),
+                foregroundColor: Color(0xffC1121F),
               ),
             ),
             SizedBox(height: 15),
@@ -123,8 +122,8 @@ class FirstScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color(0xff8D99AE),
-                foregroundColor: Colors.black,
+                backgroundColor: Color(0xff7D8A9C),
+                foregroundColor: Colors.white,
               ),
             ),
             SizedBox(height: 15),
@@ -137,7 +136,7 @@ class FirstScreen extends StatelessWidget {
               "  فوائد المندي",
               style: TextStyle(
                 fontSize: 40,
-                color: Color(0xffE63946),
+                color: Color(0xffB01020), 
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -160,18 +159,17 @@ class FirstScreen extends StatelessWidget {
             يحتوي على الحديد، الزنك، وفيتامين B من اللحم، إضافةً إلى الألياف من الأرز البسمتي.""",
               style: TextStyle(
                 fontSize: 19,
-                color: Colors.black,
+                color: Color(0xff1A1A1A), 
                 fontWeight: FontWeight.bold,
               ),
               textDirection: TextDirection.rtl,
             ),
             SizedBox(height: 30),
-            // Privacy Policy Button
             Container(
               margin: EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xffE63946), Color(0xffd62828)],
+                  colors: [Color(0xffC1121F), Color(0xffA01018)],    
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
